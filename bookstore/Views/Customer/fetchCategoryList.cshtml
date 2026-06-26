@@ -1,0 +1,8 @@
+﻿@model List<Category>
+
+@foreach (var cat in Model)
+{
+    <a href="#" class="nav-item nav-link">
+        @cat.category_name
+    </a>
+}

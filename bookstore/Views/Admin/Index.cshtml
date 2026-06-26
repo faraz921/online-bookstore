@@ -1,0 +1,309 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-0">
+                    <i class="fas fa-chalkboard-user me-2"></i>
+                    Welcome to Admin Dashboard!
+                </h2>
+                <p class="mb-0 mt-2">Manage your bookstore efficiently</p>
+            </div>
+            <div>
+                <span class="badge bg-light text-dark">
+                    <i class="fas fa-calendar-alt me-1"></i> @DateTime.Now.ToString("dddd, MMMM dd, yyyy")
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards - REAL TIME DATA -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-users fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">@ViewBag.TotalCustomers</div>
+                <div class="stat-label">Total Customers</div>
+                <small class="text-success"><i class="fas fa-arrow-up"></i> From Database</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-book fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">@ViewBag.TotalProducts</div>
+                <div class="stat-label">Total Products</div>
+                <small class="text-success"><i class="fas fa-plus"></i> From Database</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-shopping-cart fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">@ViewBag.PendingOrders</div>
+                <div class="stat-label">Pending Orders</div>
+                <small class="text-warning"><i class="fas fa-clock"></i> Need action</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-dollar-sign fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">$@ViewBag.TotalRevenue</div>
+                <div class="stat-label">Total Revenue</div>
+                <small class="text-success"><i class="fas fa-chart-line"></i> Lifetime Sales</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Orders Table - REAL TIME DATA -->
+    <div class="table-container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">
+                <i class="fas fa-shopping-cart me-2" style="color: #8B5A2B;"></i>
+                Recent Orders
+            </h5>
+            <a href="@Url.Action("Orders", "Admin")" class="btn btn-primary btn-sm">
+                <i class="fas fa-eye me-1"></i> View All Orders
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Payment Method</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.RecentOrders != null && ViewBag.RecentOrders.Count > 0)
+                    {
+                        foreach (var order in ViewBag.RecentOrders)
+                        {
+                            <tr>
+                                <td><a href="@Url.Action("OrderDetails", "Admin", new { id = order.order_id })">#ORD-@order.order_id</a></td>
+                                <td>@(order.Customer?.customer_name ?? "N/A")</td>
+                                <td>@order.order_date.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td>$@order.total_amount</td>
+                                <td>
+                                    @if (order.order_status == "Pending")
+                                    {
+                                        <span class="badge-pending">Pending</span>
+                                    }
+                                    else if (order.order_status == "Paid")
+                                    {
+                                        <span class="badge-paid">Paid</span>
+                                    }
+                                    else if (order.order_status == "Shipped")
+                                    {
+                                        <span class="badge-shipped">Shipped</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-delivered">Delivered</span>
+                                    }
+                                </td>
+                                <td>@order.payment_method</td>
+                                <td>
+                                    <a href="@Url.Action("OrderDetails", "Admin", new { id = order.order_id })" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4">
+                                <i class="fas fa-shopping-cart fa-3x text-muted mb-2 d-block"></i>
+                                No orders found
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Customers Table - REAL TIME DATA -->
+    <div class="table-container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">
+                <i class="fas fa-users me-2" style="color: #8B5A2B;"></i>
+                Recent Customers
+            </h5>
+            <button class="btn btn-primary btn-sm" onclick="window.location.href='@Url.Action("fetchCustomer", "Admin")'">
+                <i class="fas fa-eye me-1"></i> Manage Customers
+            </button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>City</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (ViewBag.RecentCustomers != null && ViewBag.RecentCustomers.Count > 0)
+                    {
+                        foreach (var customer in ViewBag.RecentCustomers)
+                        {
+                            <tr>
+                                <td>@customer.customer_id</td>
+                                <td><strong>@customer.customer_name</strong></td>
+                                <td>@customer.customer_email</td>
+                                <td>@customer.customer_phone</td>
+                                <td>@customer.customer_city</td>
+                                <td>
+                                    <a href="@Url.Action("customerDetails", "Admin", new { id = customer.customer_id })" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("updateCustomer", "Admin", new { id = customer.customer_id })" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="@Url.Action("deletePermission", "Admin", new { id = customer.customer_id })" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-3">No customers found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2D4A3A 0%, #8B5A2B 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+        .page-header h2, .page-header p {
+            color: white;
+        }
+
+        .page-header .badge {
+            background: rgba(255,255,255,0.2) !important;
+            color: white !important;
+        }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139,90,43,0.15);
+        }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2D4A3A;
+        margin: 10px 0;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .table thead th {
+        background: #2D4A3A;
+        color: white;
+        border: none;
+        padding: 12px;
+    }
+
+    .badge-pending {
+        background: #ffc107;
+        color: #856404;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .badge-paid {
+        background: #28a745;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .badge-shipped {
+        background: #17a2b8;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .badge-delivered {
+        background: #6f42c1;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .btn-primary {
+        background: #2D4A3A;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background: #8B5A2B;
+        }
+
+    .btn-outline-primary {
+        border-color: #8B5A2B;
+        color: #8B5A2B;
+    }
+
+        .btn-outline-primary:hover {
+            background: #8B5A2B;
+            border-color: #8B5A2B;
+            color: white;
+        }
+</style>

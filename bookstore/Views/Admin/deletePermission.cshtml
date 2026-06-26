@@ -1,0 +1,52 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+@model Customer
+
+<div class="container-fluid px-4">
+    <h3 class="mt-4 text-center text-uppercase" style="letter-spacing:4px; color:red;">
+        <i class="fas fa-exclamation-triangle me-2"></i>Are You Sure Want to Delete this Customer?
+    </h3>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body text-center">
+                @if (!string.IsNullOrEmpty(Model.customer_image))
+                {
+                    <img src="~/customer_images/@Model.customer_image" width="150px" height="150px" style="border-radius: 50%; object-fit: cover;" class="my-3" />
+                }
+                else
+                {
+                    <i class="fas fa-user-circle fa-5x text-secondary my-3"></i>
+                }
+
+                <ul class="list-group my-3 text-start">
+                    <li class="list-group-item"><strong>Customer Id :</strong> @Model.customer_id</li>
+                    <li class="list-group-item"><strong>Customer Name :</strong> @Model.customer_name</li>
+                    <li class="list-group-item"><strong>Customer Phone :</strong> @Model.customer_phone</li>
+                    <li class="list-group-item"><strong>Customer Email :</strong> @Model.customer_email</li>
+                    <li class="list-group-item"><strong>Customer Password :</strong> @Model.customer_password</li>
+                    <li class="list-group-item"><strong>Customer Gender :</strong> @Model.customer_gender</li>
+                    <li class="list-group-item"><strong>Customer Country :</strong> @Model.customer_country</li>
+                    <li class="list-group-item"><strong>Customer City :</strong> @Model.customer_city</li>
+                    <li class="list-group-item"><strong>Customer Address :</strong> @Model.customer_address</li>
+                </ul>
+
+                <form method="post" asp-action="deleteCustomer" asp-controller="Admin" class="d-inline">
+                    <input type="hidden" name="id" value="@Model.customer_id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-1"></i> Yes, Delete Customer
+                    </button>
+                </form>
+                <a href="@Url.Action("fetchCustomer", "Admin")" class="btn btn-secondary">
+                    <i class="fas fa-times me-1"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>

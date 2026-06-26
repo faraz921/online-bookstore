@@ -1,0 +1,32 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h2 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">Add New Category</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        @if (ViewBag.error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.error</div>
+        }
+
+        <form method="post" enctype="multipart/form-data">
+            <input type="text" name="category_name" class="form-control my-3" placeholder="Enter Category Name" required />
+
+            <!-- Category Image Upload -->
+            <div class="mb-3">
+                <label class="form-label">Category Image</label>
+                <input type="file" name="category_image" class="form-control" accept=".jpg,.jpeg,.png" />
+                <small class="text-muted">Optional: JPG, JPEG, PNG only</small>
+            </div>
+
+            <input type="submit" value="Add Category" class="form-control my-3 btn btn-danger" />
+            <a href="@Url.Action("fetchCategory")" class="btn btn-secondary form-control">Back to List</a>
+        </form>
+    </div>
+    <div class="col-md-2"></div>
+</div>

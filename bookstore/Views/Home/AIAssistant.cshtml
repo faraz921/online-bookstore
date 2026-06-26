@@ -1,0 +1,176 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "AI Book Assistant";
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white text-center">
+                    <i class="fas fa-robot fa-2x me-2"></i>
+                    <h3 class="d-inline">AI Book Assistant</h3>
+                </div>
+                <div class="card-body text-center">
+                    <p class="lead">Ask me anything about books! I can recommend books by genre, author, or mood.</p>
+
+                    <div class="input-group mb-3">
+                        <input type="text" id="aiQuery" class="form-control" placeholder="e.g., Recommend a mystery book">
+                        <button class="btn btn-danger" onclick="askAI()">
+                            <i class="fas fa-paper-plane"></i> Ask
+                        </button>
+                    </div>
+
+                    <div id="aiResponse" class="mt-4"></div>
+
+                    <div class="row mt-5">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-light" onclick="document.getElementById('aiQuery').value='Recommend a mystery book';askAI()" style="cursor: pointer;">
+                                <i class="fas fa-search fa-2x text-danger mb-2"></i>
+                                <h5>Mystery</h5>
+                                <p class="small">Find thrilling detective stories</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-light" onclick="document.getElementById('aiQuery').value='Recommend programming books';askAI()" style="cursor: pointer;">
+                                <i class="fas fa-code fa-2x text-danger mb-2"></i>
+                                <h5>Programming</h5>
+                                <p class="small">Learn coding with best books</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-light" onclick="document.getElementById('aiQuery').value='Recommend fantasy books';askAI()" style="cursor: pointer;">
+                                <i class="fas fa-dragon fa-2x text-danger mb-2"></i>
+                                <h5>Fantasy</h5>
+                                <p class="small">Enter magical worlds</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Surprise Me Button -->
+            <div class="text-center mt-4">
+                <button class="btn btn-danger btn-lg" onclick="getRandomBook()">
+                    <i class="fas fa-random me-2"></i>Surprise Me!
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Random Book Modal -->
+<div class="modal fade" id="randomBookModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title"><i class="fas fa-gift me-2"></i>Random Book Suggestion</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="randomBookLoading" class="text-center py-4" style="display: none;">
+                    <i class="fas fa-spinner fa-spin fa-3x text-danger"></i>
+                    <p class="mt-2">Finding a book for you...</p>
+                </div>
+                <div id="randomBookResult" style="display: none;">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img id="randomBookImage" src="" alt="Book Cover" class="img-fluid rounded" style="max-height: 150px;">
+                        </div>
+                        <div class="col-md-8">
+                            <h4 id="randomBookTitle" class="text-danger"></h4>
+                            <p id="randomBookAuthor"><strong>Author:</strong> <span></span></p>
+                            <p id="randomBookCategory"><strong>Category:</strong> <span></span></p>
+                            <h5 id="randomBookPrice" class="text-success"></h5>
+                            <p id="randomBookDesc" class="small text-muted"></p>
+                            <a id="randomBookAddBtn" href="#" class="btn btn-danger btn-sm mt-2">
+                                <i class="fas fa-cart-plus me-1"></i>Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-danger" onclick="getRandomBook()">
+                    <i class="fas fa-random me-1"></i>Another Book
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // AI Assistant Function
+    function askAI() {
+        var query = document.getElementById('aiQuery').value;
+        if (query.trim() === "") {
+            document.getElementById('aiResponse').innerHTML = '<div class="alert alert-warning">Please ask something about books!</div>';
+            return;
+        }
+
+        document.getElementById('aiResponse').innerHTML = '<div class="text-center"><i class="fas fa-spinner fa-spin fa-2x"></i><br>Thinking...</div>';
+
+        fetch('/Home/AIBookAssistant', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ query: query })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.response) {
+                document.getElementById('aiResponse').innerHTML = '<div class="alert alert-success"><i class="fas fa-robot me-2"></i>' + data.response + '</div>';
+            } else {
+                document.getElementById('aiResponse').innerHTML = '<div class="alert alert-danger">Sorry, I could not process your request.</div>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            document.getElementById('aiResponse').innerHTML = '<div class="alert alert-danger">Error connecting to AI assistant.</div>';
+        });
+    }
+
+    // Random Book Function
+    function getRandomBook() {
+        var modal = new bootstrap.Modal(document.getElementById('randomBookModal'));
+        var loadingDiv = document.getElementById('randomBookLoading');
+        var resultDiv = document.getElementById('randomBookResult');
+
+        loadingDiv.style.display = 'block';
+        resultDiv.style.display = 'none';
+        modal.show();
+
+        fetch('/Home/GetRandomBook')
+            .then(response => response.json())
+            .then(book => {
+                if (book && !book.error) {
+                    document.getElementById('randomBookTitle').innerHTML = book.title;
+                    document.getElementById('randomBookImage').src = book.image || '/website/img/product-1.jpg';
+                    document.getElementById('randomBookAuthor').innerHTML = '<strong>Author:</strong> ' + (book.author || 'Various Authors');
+                    document.getElementById('randomBookCategory').innerHTML = '<strong>Category:</strong> ' + (book.category || 'General');
+                    document.getElementById('randomBookPrice').innerHTML = '$' + book.price;
+                    document.getElementById('randomBookDesc').innerHTML = book.description;
+                    document.getElementById('randomBookAddBtn').href = '/Home/AddToCart?id=' + book.id;
+                } else {
+                    resultDiv.innerHTML = '<div class="alert alert-warning">No books found! Please add some books to your store.</div>';
+                }
+                loadingDiv.style.display = 'none';
+                resultDiv.style.display = 'block';
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loadingDiv.style.display = 'none';
+                resultDiv.innerHTML = '<div class="alert alert-danger">Error loading random book. Please try again.</div>';
+                resultDiv.style.display = 'block';
+            });
+    }
+
+    // Enter key press for AI query
+    document.getElementById('aiQuery')?.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            askAI();
+        }
+    });
+</script>

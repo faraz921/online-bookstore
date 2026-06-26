@@ -1,0 +1,94 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "My Cart";
+}
+
+@model List<bookstore.Models.Cart>
+
+<div class="container my-4">
+    <h3 class="mb-3"><i class="fas fa-shopping-cart me-2 text-danger"></i>My Shopping Cart</h3>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-5">
+            <i class="fas fa-shopping-cart fa-4x text-muted mb-3"></i>
+            <p>Your cart is empty!</p>
+            <a href="@Url.Action("Shop", "Home")" class="btn btn-danger">Continue Shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        var total = item.quantity * item.Product.product_price;
+                                        <tr>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.Product.product_image))
+                                                {
+                                                    <img src="~/product_images/@item.Product.product_image" style="width: 50px; height: 50px; object-fit: cover;" class="me-2" />
+                                                }
+                                                @item.Product.product_name
+                                            </td>
+                                            <td>$@item.Product.product_price</td>
+                                            <td>
+                                                <form method="post" asp-action="UpdateCart" class="d-inline">
+                                                    <input type="hidden" name="id" value="@item.cart_id" />
+                                                    <input type="number" name="quantity" value="@item.quantity" min="1" style="width: 60px;" class="form-control d-inline" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                                                </form>
+                                            </td>
+                                            <td>$@total</td>
+                                            <td>
+                                                <a href="@Url.Action("RemoveFromCart", new { id = item.cart_id })" class="btn btn-sm btn-outline-danger" onclick="return confirm('Remove this item?')">
+                                                    <i class="fas fa-trash"></i> Remove
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">Cart Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        @{
+                            decimal subtotal = 0;
+                            foreach (var item in Model)
+                            {
+                                subtotal = subtotal + (item.quantity * item.Product.product_price);
+                            }
+                        }
+                        <p><strong>Subtotal:</strong> $@subtotal</p>
+                        <p><strong>Shipping:</strong> Free</p>
+                        <hr />
+                        <h5>Total: $@subtotal</h5>
+                        <a href="@Url.Action("Checkout", "Home")" class="btn btn-danger w-100 mt-3">Proceed to Checkout</a>
+                        <a href="@Url.Action("Shop", "Home")" class="btn btn-outline-secondary w-100 mt-2">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

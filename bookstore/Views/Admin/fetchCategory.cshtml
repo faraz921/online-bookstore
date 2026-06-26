@@ -1,0 +1,67 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+@model IEnumerable<bookstore.Models.Category>
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <h2 class="text-dark">
+            <i class="fas fa-tags me-2 text-danger"></i>All Categories
+        </h2>
+        <a href="@Url.Action("addCategory", "admin")" class="btn btn-danger">
+            <i class="fas fa-plus me-1"></i> Add New Category
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Category Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var cat in Model)
+                        {
+                            <tr>
+                                <td>@cat.category_id</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(cat.category_image))
+                                    {
+                                        <img src="~/category_images/@cat.category_image" style="width: 40px; height: 40px; object-fit: cover; border-radius: 8px;" />
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-image text-muted"></i>
+                                    }
+                                </td>
+                                <td>@cat.category_name</td>
+                                <td>
+                                    <a href="@Url.Action("updateCategory", new { id = cat.category_id })" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="@Url.Action("deletePermissionCategory", new { id = cat.category_id })" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table thead th {
+        background: #2D4A3A;
+        color: white;
+    }
+</style>

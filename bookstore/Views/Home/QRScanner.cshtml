@@ -1,0 +1,75 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "QR Scanner";
+}
+
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-custom">
+                <div class="card-header text-center">
+                    <i class="fas fa-qrcode fa-2x me-2"></i>
+                    <h3 class="d-inline">QR Code Scanner</h3>
+                </div>
+                <div class="card-body text-center">
+                    <p>Scan a book's QR code to view its details instantly!</p>
+
+                    <div id="qr-reader" style="width: 100%; max-width: 500px; margin: 0 auto;"></div>
+
+                    <div id="qrError" class="mt-3"></div>
+
+                    <div class="mt-4">
+                        <button class="btn btn-primary-custom" onclick="startQRScanner()">
+                            <i class="fas fa-camera me-2"></i>Start Scanner
+                        </button>
+                        <button class="btn btn-secondary" onclick="stopQRScanner()">
+                            <i class="fas fa-stop me-2"></i>Stop Scanner
+                        </button>
+                    </div>
+
+                    <div class="mt-4 alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Note:</strong> QR code should contain the Book ID number.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QR Scanner Library -->
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<script>
+    let html5QrCode;
+
+    function startQRScanner() {
+        const scannerContainer = document.getElementById('qr-reader');
+        if (scannerContainer) {
+            if (html5QrCode) {
+                html5QrCode.stop().catch(err => console.error(err));
+            }
+
+            html5QrCode = new Html5Qrcode("qr-reader");
+
+            const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+                html5QrCode.stop().catch(err => console.error(err));
+                window.location.href = `/Home/ProductDetail?id=${decodedText}`;
+            };
+
+            const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+
+            html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback)
+                .catch(err => {
+                    console.error("Unable to start scanning", err);
+                    document.getElementById('qrError').innerHTML = '<div class="alert alert-danger">Camera access denied or not supported. Please allow camera permissions.</div>';
+                });
+        }
+    }
+
+    function stopQRScanner() {
+        if (html5QrCode) {
+            html5QrCode.stop().catch(err => console.error(err));
+        }
+    }
+</script>

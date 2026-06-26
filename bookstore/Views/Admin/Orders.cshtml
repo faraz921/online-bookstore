@@ -1,0 +1,309 @@
+﻿@using bookstore.Models
+@using bookstore.Data
+@inject myContext _context
+
+@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+    ViewData["Title"] = "Manage Orders";
+}
+
+@model List<Order>
+
+<div class="container-fluid px-4">
+    <!-- Page Header -->
+    <div class="page-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-0">
+                    <i class="fas fa-shopping-cart me-2"></i>Manage Orders
+                </h2>
+                <p class="mb-0 mt-2">View and manage all customer orders</p>
+            </div>
+            <div>
+                <span class="badge bg-light text-dark">
+                    <i class="fas fa-calendar-alt me-1"></i> @DateTime.Now.ToString("dddd, MMMM dd, yyyy")
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards - Real-time Data -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-shopping-cart fa-3x mb-3" style="color: var(--brown);"></i>
+                <div class="stat-number">@(Model?.Count ?? 0)</div>
+                <div class="stat-label">Total Orders</div>
+                <small class="text-muted"><i class="fas fa-chart-line text-success"></i> All Time</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-clock fa-3x mb-3" style="color: var(--brown);"></i>
+                <div class="stat-number">@(Model?.Count(o => o.order_status == "Pending") ?? 0)</div>
+                <div class="stat-label">Pending Orders</div>
+                <small class="text-warning"><i class="fas fa-hourglass-half"></i> Need action</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-check-circle fa-3x mb-3" style="color: var(--brown);"></i>
+                <div class="stat-number">@(Model?.Count(o => o.order_status == "Delivered") ?? 0)</div>
+                <div class="stat-label">Completed</div>
+                <small class="text-success"><i class="fas fa-check"></i> Delivered</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-dollar-sign fa-3x mb-3" style="color: var(--brown);"></i>
+                <div class="stat-number">$@(Model?.Sum(o => o.total_amount) ?? 0)</div>
+                <div class="stat-label">Total Value</div>
+                <small class="text-success"><i class="fas fa-trend-up"></i> Revenue</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    <div class="table-container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">
+                <i class="fas fa-list me-2" style="color: var(--brown);"></i>All Orders
+            </h5>
+            <div class="input-group" style="width: 250px;">
+                <input type="text" class="form-control form-control-sm" placeholder="Search orders..." id="searchInput">
+                <button class="btn btn-primary btn-sm" type="button" onclick="searchOrders()">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover" id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Items</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Payment Method</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var order in Model)
+                        {
+                            var itemCount = _context.tbl_order_details.Count(od => od.order_id == order.order_id);
+                            <tr>
+                                <td><a href="@Url.Action("OrderDetails", "Admin", new { id = order.order_id })" class="fw-bold">#ORD-@order.order_id</a></td>
+                                <td>@(order.Customer?.customer_name ?? "N/A")</td>
+                                <td>@order.order_date.ToString("dd MMM yyyy, hh:mm tt")</td>
+                                <td><span class="badge bg-secondary">@itemCount items</span></td>
+                                <td>$@order.total_amount</td>
+                                <td>
+                                    @if (order.order_status == "Pending")
+                                    {
+                                        <span class="badge-pending">Pending</span>
+                                    }
+                                    else if (order.order_status == "Paid")
+                                    {
+                                        <span class="badge-paid">Paid</span>
+                                    }
+                                    else if (order.order_status == "Shipped")
+                                    {
+                                        <span class="badge-shipped">Shipped</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-delivered">Delivered</span>
+                                    }
+                                </td>
+                                <td>@order.payment_method</td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#statusModal" onclick="setOrderId(@order.order_id)">
+                                        <i class="fas fa-edit"></i> Status
+                                    </button>
+                                    <a href="@Url.Action("OrderDetails", "Admin", new { id = order.order_id })" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center py-4">
+                                <i class="fas fa-shopping-cart fa-3x text-muted mb-2 d-block"></i>
+                                No orders found
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-end mt-3">
+            <nav>
+                <ul class="pagination pagination-sm mb-0">
+                    <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Update Status Modal -->
+<div class="modal fade" id="statusModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="background: var(--dark-green); color: white;">
+                <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Update Order Status</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="@Url.Action("UpdateOrderStatus", "Admin")">
+                <div class="modal-body">
+                    <input type="hidden" name="orderId" id="orderId" value="" />
+                    <div class="mb-3">
+                        <label class="form-label">Select Status</label>
+                        <select name="status" class="form-select" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Update Status</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, var(--dark-green, #2D4A3A) 0%, var(--brown, #8B5A2B) 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+        .page-header h2, .page-header p {
+            color: white;
+        }
+
+        .page-header .badge {
+            background: rgba(255,255,255,0.2) !important;
+            color: white !important;
+        }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139,90,43,0.15);
+        }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--dark-green, #2D4A3A);
+        margin: 10px 0;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .badge-pending {
+        background: #ffc107;
+        color: #856404;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .badge-paid {
+        background: #28a745;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .badge-shipped {
+        background: #17a2b8;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .badge-delivered {
+        background: #6f42c1;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        border: 2px solid #e0d5c0;
+        padding: 8px 12px;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--brown);
+            box-shadow: 0 0 0 3px rgba(139,90,43,0.1);
+            outline: none;
+        }
+</style>
+
+<script>
+    function setOrderId(id) {
+        document.getElementById('orderId').value = id;
+    }
+
+    function searchOrders() {
+        let filter = document.getElementById('searchInput').value.toLowerCase();
+        let rows = document.querySelectorAll('#ordersTable tbody tr');
+        rows.forEach(row => {
+            let text = row.textContent.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    }
+
+    document.getElementById('searchInput')?.addEventListener('keyup', function(e) {
+        searchOrders();
+    });
+</script>

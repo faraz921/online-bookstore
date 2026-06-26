@@ -1,0 +1,74 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "My Orders";
+}
+
+@model List<Order>
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-circle fa-4x text-danger mb-2"></i>
+                    <h5>@Context.Session.GetString("customer_name")</h5>
+                    <hr>
+                    <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-outline-danger btn-sm w-100 mb-2">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a href="@Url.Action("Profile", "Customer")" class="btn btn-outline-danger btn-sm w-100 mb-2">
+                        <i class="fas fa-user me-2"></i>My Profile
+                    </a>
+                    <a href="@Url.Action("Logout", "Customer")" class="btn btn-danger btn-sm w-100">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-shopping-bag me-2"></i>My Orders</h5>
+                </div>
+                <div class="card-body">
+                    @if (!Model.Any())
+                    {
+                        <div class="text-center py-4">
+                            <i class="fas fa-shopping-bag fa-4x text-muted mb-3"></i>
+                            <p>No orders yet.</p>
+                            <a href="@Url.Action("Shop", "Home")" class="btn btn-danger">Start Shopping</a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var order in Model)
+                                    {
+                                        <tr>
+                                            <td>#ORD-@order.order_id</td>
+                                            <td>@order.order_date.ToString("dd MMM yyyy")</td>
+                                            <td>$@order.total_amount</td>
+                                            <td><span class="badge bg-warning">@order.order_status</span></td>
+                                            <td>@order.payment_method</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

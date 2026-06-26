@@ -1,0 +1,157 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+@model Product
+
+<div class="container-fluid px-4">
+    <h2 class="mt-4 text-center text-uppercase" style="letter-spacing:2px">Update Product</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+
+    <div class="col-md-8">
+
+        <!-- ERROR MESSAGE -->
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger text-center">
+                @TempData["error"]
+            </div>
+        }
+
+        @if (ViewBag.error != null)
+        {
+            <div class="alert alert-danger text-center">
+                @ViewBag.error
+            </div>
+        }
+
+        <!-- ================= UPDATE PRODUCT FORM ================= -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0"><i class="fas fa-edit me-2"></i>Edit Product Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="updateProduct">
+                    <input type="hidden" name="product_id" value="@Model.product_id" />
+
+                    <!-- PRODUCT NAME -->
+                    <div class="mb-3">
+                        <label class="form-label">Product Name</label>
+                        <input type="text"
+                               name="product_name"
+                               class="form-control"
+                               value="@Model.product_name"
+                               required />
+                    </div>
+
+                    <!-- PRODUCT PRICE -->
+                    <div class="mb-3">
+                        <label class="form-label">Product Price</label>
+                        <input type="number"
+                               name="product_price"
+                               step="0.01"
+                               class="form-control"
+                               value="@Model.product_price"
+                               required />
+                    </div>
+
+                    <!-- PRODUCT DESCRIPTION -->
+                    <div class="mb-3">
+                        <label class="form-label">Product Description</label>
+                        <textarea name="product_description"
+                                  class="form-control"
+                                  rows="3"
+                                  required>@Model.product_description</textarea>
+                    </div>
+
+                    <!-- CATEGORY DROPDOWN -->
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        @if (ViewData["category"] != null)
+                        {
+                            <select name="cat_id" class="form-control" required>
+                                <option value="">Select Category</option>
+                                @foreach (var cat in (List<Category>)ViewData["category"])
+                                {
+                                    if (ViewBag.selectedCategoryId != null && (int)ViewBag.selectedCategoryId == cat.category_id)
+                                    {
+                                        <option value="@cat.category_id" selected>@cat.category_name</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@cat.category_id">@cat.category_name</option>
+                                    }
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning">No categories found</div>
+                        }
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="btn btn-danger form-control">
+                        <i class="fas fa-save me-1"></i> Update Product
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= IMAGE UPDATE FORM ================= -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0"><i class="fas fa-image me-2"></i>Change Product Image</h5>
+            </div>
+            <div class="card-body">
+                <form method="post" asp-action="ChangeProductImage" enctype="multipart/form-data">
+
+                    <input type="hidden" name="product_id" value="@Model.product_id" />
+
+                    <!-- CURRENT IMAGE -->
+                    <div class="text-center mb-3">
+                        @if (!string.IsNullOrEmpty(Model.product_image))
+                        {
+                            <img src="~/product_images/@Model.product_image"
+                                 style="width:150px; height:150px; object-fit: cover; border-radius: 10px;"
+                                 class="border rounded" />
+                        }
+                        else
+                        {
+                            <i class="fas fa-box fa-5x text-secondary"></i>
+                        }
+                    </div>
+
+                    <!-- IMAGE INPUT -->
+                    <div class="mb-3">
+                        <label class="form-label">New Image</label>
+                        <input type="file"
+                               name="product_image"
+                               class="form-control"
+                               accept=".jpg,.jpeg,.png"
+                               required />
+                        <small class="text-muted">Allowed formats: JPG, JPEG, PNG</small>
+                    </div>
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="btn btn-warning form-control">
+                        <i class="fas fa-upload me-1"></i> Change Image
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-3 text-center">
+            <a href="@Url.Action("fetchProduct")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-1"></i> Back to Products
+            </a>
+        </div>
+
+    </div>
+
+    <div class="col-md-2"></div>
+</div>

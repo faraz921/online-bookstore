@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BookStore</title>
+
+    <!-- Bootstrap + Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Custom CSS - New Colors Cream + Brown + Dark Green -->
+    <style>
+        :root {
+            --cream: #F5E6CA;
+            --brown: #8B5A2B;
+            --dark-green: #2D4A3A;
+            --sienna: #A0522D;
+            --dark-brown: #4A3728;
+            --light-cream: #FFF8F0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-brown);
+        }
+
+        /* ================= NAVBAR ================= */
+        .navbar-custom {
+            background: var(--dark-green) !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: var(--cream) !important;
+            font-weight: bold;
+            font-size: 1.8rem;
+        }
+
+            .navbar-brand span {
+                color: var(--brown);
+            }
+
+        .nav-link {
+            color: var(--cream) !important;
+            transition: 0.3s;
+            margin: 0 5px;
+        }
+
+            .nav-link:hover {
+                color: var(--brown) !important;
+                transform: translateY(-2px);
+            }
+
+        /* ================= BUTTONS ================= */
+        .btn-primary-custom {
+            background: var(--dark-green);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            color: white;
+            transition: 0.3s;
+        }
+
+            .btn-primary-custom:hover {
+                background: var(--brown);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(139,90,43,0.3);
+            }
+
+        .btn-brown {
+            background: var(--brown);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            color: white;
+            transition: 0.3s;
+        }
+
+            .btn-brown:hover {
+                background: var(--sienna);
+                transform: translateY(-2px);
+            }
+
+        .btn-outline-brown {
+            border: 2px solid var(--brown);
+            background: transparent;
+            color: var(--brown);
+            border-radius: 25px;
+            padding: 8px 20px;
+            transition: 0.3s;
+        }
+
+            .btn-outline-brown:hover {
+                background: var(--brown);
+                color: white;
+            }
+
+        /* ================= SEARCH BAR ================= */
+        .search-container {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 8px 15px;
+            border: 2px solid #e0d5c0;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            background: white;
+        }
+
+            .search-input:focus {
+                outline: none;
+                border-color: var(--brown);
+                box-shadow: 0 0 0 3px rgba(139,90,43,0.2);
+            }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--brown);
+            border: none;
+            border-radius: 50px;
+            padding: 3px 15px;
+            color: white;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+            .search-btn:hover {
+                background: var(--dark-green);
+            }
+
+        /* ================= CARDS ================= */
+        .card-custom {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+            .card-custom:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(45,74,58,0.15);
+            }
+
+        /* ================= FOOTER ================= */
+        .footer-custom {
+            background: var(--dark-green);
+            color: var(--cream);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+
+            .footer-custom a {
+                color: var(--cream);
+                text-decoration: none;
+                transition: 0.3s;
+            }
+
+                .footer-custom a:hover {
+                    color: var(--brown);
+                    padding-left: 5px;
+                }
+
+        /* ================= DROPDOWN ================= */
+        .dropdown-menu {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .dropdown-item:hover {
+            background: var(--brown);
+            color: white;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @@media (max-width: 768px) {
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+
+            .search-container {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .nav-link {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="/Home/Index">📚 <span>Book</span>Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon bg-white rounded"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/Home/Index">🏠 Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/Shop">📖 Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/AIAssistant">🤖 AI Assistant</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/Home/QRScanner">📷 QR Scanner</a></li>
+
+                    <!-- Search Bar -->
+                    <li class="nav-item">
+                        <div class="search-container ms-2">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Search books...">
+                            <button class="search-btn" onclick="searchBooks()">🔍</button>
+                        </div>
+                    </li>
+
+                    @{
+                        var isLoggedIn = !string.IsNullOrEmpty(Context.Session.GetString("customer_session"));
+                        var customerName = Context.Session.GetString("customer_name");
+                    }
+                    @if (isLoggedIn)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                👤 @customerName
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="/Customer/Dashboard">📊 Dashboard</a></li>
+                                <li><a class="dropdown-item" href="/Customer/Profile">👤 Profile</a></li>
+                                <li><a class="dropdown-item" href="/Customer/Orders">📦 Orders</a></li>
+                                <li><a class="dropdown-item" href="/Home/Cart">🛒 Cart</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="/Customer/Logout">🚪 Logout</a></li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link btn btn-outline-light ms-2 px-3" href="/Customer/Login">🔑 Login</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-brown ms-2 px-3" href="/Customer/SignUp">📝 Sign Up</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>📚 BookStore</h5>
+                    <p>Your one-stop destination for all books.</p>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/Home/Index">Home</a></li>
+                        <li><a href="/Home/Shop">Shop</a></li>
+                        <li><a href="/Home/AIAssistant">AI Assistant</a></li>
+                        <li><a href="/Home/QRScanner">QR Scanner</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone me-2"></i> +92 123 456789</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@bookstore.com</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Karachi, Pakistan</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright text-center pt-3">
+                <p>&copy; 2026 BookStore. All Rights Reserved. </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        // Search Functionality
+        function searchBooks() {
+            let searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let bookCards = document.querySelectorAll('.book-card');
+
+            if (bookCards.length > 0) {
+                bookCards.forEach(card => {
+                    let title = card.getAttribute('data-title')?.toLowerCase() || '';
+                    let category = card.getAttribute('data-category')?.toLowerCase() || '';
+
+                    if (title.includes(searchTerm) || category.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            // If no search results div exists, redirect to shop page with search
+            if (searchTerm.length > 2 && bookCards.length === 0) {
+                window.location.href = `/Home/Shop?search=${encodeURIComponent(searchTerm)}`;
+            }
+        }
+
+        // Enter key press for search
+        document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchBooks();
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

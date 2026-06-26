@@ -1,0 +1,16 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="container my-5">
+    <div class="text-center">
+        <i class="fas fa-check-circle text-success fa-5x mb-3"></i>
+        <h2>Thank You for Your Order!</h2>
+        <p>Your order has been placed successfully.</p>
+        <p>Order ID: <strong>#ORD-@ViewBag.Order.order_id</strong></p>
+        <p>Total Amount: <strong class="text-danger">$@ViewBag.Order.total_amount</strong></p>
+        <a href="@Url.Action("Orders", "Customer")" class="btn btn-danger mt-3">View My Orders</a>
+        <a href="@Url.Action("Shop", "Home")" class="btn btn-outline-secondary mt-3">Continue Shopping</a>
+    </div>
+</div>

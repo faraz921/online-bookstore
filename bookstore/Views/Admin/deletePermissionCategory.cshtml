@@ -1,0 +1,41 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+@model Category
+
+<div class="container-fluid px-4">
+    <h3 class="mt-4 text-center text-uppercase" style="letter-spacing:4px; color:red;">
+        <i class="fas fa-exclamation-triangle me-2"></i>Are You Sure Want to Delete this Category?
+    </h3>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body">
+                <ul class="list-group my-3">
+                    <li class="list-group-item"><strong>Category ID :</strong> @Model.category_id</li>
+                    <li class="list-group-item"><strong>Category Name :</strong> @Model.category_name</li>
+                </ul>
+
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Note:</strong> If this category has products, they will also be affected!
+                </div>
+
+                <form method="post" asp-action="deleteCategory" asp-controller="Admin" class="d-inline">
+                    <input type="hidden" name="id" value="@Model.category_id" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash me-1"></i> Yes, Delete Category
+                    </button>
+                </form>
+                <a href="@Url.Action("fetchCategory", "Admin")" class="btn btn-secondary">
+                    <i class="fas fa-times me-1"></i> Cancel
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>

@@ -1,0 +1,85 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "My Profile";
+}
+
+@model Customer
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-circle fa-4x text-danger mb-2"></i>
+                    <h5>@Context.Session.GetString("customer_name")</h5>
+                    <hr>
+                    <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-outline-danger btn-sm w-100 mb-2">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a href="@Url.Action("Orders", "Customer")" class="btn btn-outline-danger btn-sm w-100 mb-2">
+                        <i class="fas fa-shopping-bag me-2"></i>My Orders
+                    </a>
+                    <a href="@Url.Action("Logout", "Customer")" class="btn btn-danger btn-sm w-100">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-edit me-2"></i>Edit Profile</h5>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert alert-success">@ViewBag.Message</div>
+                    }
+                    <form method="post">
+                        <input type="hidden" name="customer_id" value="@Model.customer_id" />
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Full Name</label>
+                                <input type="text" name="customer_name" value="@Model.customer_name" class="form-control" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Email</label>
+                                <input type="email" name="customer_email" value="@Model.customer_email" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Password</label>
+                                <input type="text" name="customer_password" value="@Model.customer_password" class="form-control" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>Phone</label>
+                                <input type="text" name="customer_phone" value="@Model.customer_phone" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label>Address</label>
+                            <textarea name="customer_address" class="form-control" rows="2" required>@Model.customer_address</textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label>Country</label>
+                                <input type="text" name="customer_country" value="@Model.customer_country" class="form-control" required />
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label>City</label>
+                                <input type="text" name="customer_city" value="@Model.customer_city" class="form-control" required />
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label>Gender</label>
+                         
+                        </div>
+                        <button type="submit" class="btn btn-danger">Update Profile</button>
+                        <a href="@Url.Action("Dashboard", "Customer")" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

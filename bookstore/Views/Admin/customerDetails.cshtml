@@ -1,0 +1,50 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+@model Customer
+
+<div class="container-fluid px-4">
+    <h2 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">Customer Details</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.customer_image))
+                {
+                    <div class="text-center mb-3">
+                        <img src="~/customer_images/@Model.customer_image" width="150px" height="150px" style="border-radius: 50%; object-fit: cover;" class="my-3" />
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center mb-3">
+                        <i class="fas fa-user-circle fa-5x text-secondary"></i>
+                    </div>
+                }
+
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Customer Id :</strong> @Model.customer_id</li>
+                    <li class="list-group-item"><strong>Customer Name :</strong> @Model.customer_name</li>
+                    <li class="list-group-item"><strong>Customer Phone :</strong> @Model.customer_phone</li>
+                    <li class="list-group-item"><strong>Customer Email :</strong> @Model.customer_email</li>
+                    <li class="list-group-item"><strong>Customer Password :</strong> @Model.customer_password</li>
+                    <li class="list-group-item"><strong>Customer Gender :</strong> @Model.customer_gender</li>
+                    <li class="list-group-item"><strong>Customer Country :</strong> @Model.customer_country</li>
+                    <li class="list-group-item"><strong>Customer City :</strong> @Model.customer_city</li>
+                    <li class="list-group-item"><strong>Customer Address :</strong> @Model.customer_address</li>
+                </ul>
+
+                <div class="mt-3 text-center">
+                    <a href="@Url.Action("fetchCustomer")" class="btn btn-secondary">Back to List</a>
+                    <a href="@Url.Action("updateCustomer", new { id = Model.customer_id })" class="btn btn-primary">Edit</a>
+                    <a href="@Url.Action("deletePermission", new { id = Model.customer_id })" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>

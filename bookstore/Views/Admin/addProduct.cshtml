@@ -1,0 +1,89 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h2 class="mt-4 text-center text-uppercase" style="letter-spacing:2px">Add New Product</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+
+    <div class="col-md-8">
+
+        <!-- SUCCESS / ERROR MESSAGE -->
+        @if (TempData["error"] != null)
+        {
+            <div class="alert alert-danger text-center">
+                @TempData["error"]
+            </div>
+        }
+
+        @if (ViewBag.error != null)
+        {
+            <div class="alert alert-danger text-center">
+                @ViewBag.error
+            </div>
+        }
+
+        <form method="post" enctype="multipart/form-data">
+
+            <!-- PRODUCT NAME -->
+            <input type="text"
+                   name="product_name"
+                   placeholder="Enter Product Name"
+                   class="form-control my-3"
+                   required />
+
+            <!-- PRODUCT PRICE -->
+            <input type="number"
+                   name="product_price"
+                   step="0.01"
+                   placeholder="Enter Product Price"
+                   class="form-control my-3"
+                   required />
+
+            <!-- PRODUCT DESCRIPTION -->
+            <textarea name="product_description"
+                      placeholder="Enter Product Description"
+                      class="form-control my-3"
+                      rows="3"
+                      required></textarea>
+
+            <!-- PRODUCT IMAGE -->
+            <input type="file"
+                   name="product_image"
+                   class="form-control my-3"
+                   accept=".jpg,.jpeg,.png"
+                   required />
+            <small class="text-muted">Allowed formats: JPG, JPEG, PNG (Required)</small>
+
+            <!-- CATEGORY DROPDOWN -->
+            @if (ViewData["category"] != null)
+            {
+                <select name="cat_id" class="form-control my-3" required>
+                    <option value="">Select Category</option>
+                    @foreach (var cat in (List<Category>)ViewData["category"])
+                    {
+                        <option value="@cat.category_id">@cat.category_name</option>
+                    }
+                </select>
+            }
+            else
+            {
+                <div class="alert alert-warning my-3">No categories found. Please add a category first.</div>
+            }
+
+            <!-- SUBMIT BUTTON -->
+            <input type="submit"
+                   value="Add Product"
+                   class="btn btn-danger form-control my-3" />
+
+            <a href="@Url.Action("fetchProduct")" class="btn btn-secondary form-control my-2">Back to Products</a>
+
+        </form>
+
+    </div>
+
+    <div class="col-md-2"></div>
+</div>

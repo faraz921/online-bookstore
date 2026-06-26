@@ -1,0 +1,180 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Login - BookStore";
+}
+
+<style>
+    .login-card {
+        background: white;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .login-header {
+        background: linear-gradient(135deg, var(--dark-green, #2D4A3A) 0%, var(--brown, #8B5A2B) 100%);
+        padding: 30px;
+        text-align: center;
+    }
+
+        .login-header i {
+            font-size: 3rem;
+            color: var(--cream, #F5E6CA);
+            margin-bottom: 10px;
+        }
+
+        .login-header h3 {
+            color: var(--cream, #F5E6CA);
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            color: rgba(245, 230, 202, 0.8);
+            margin: 5px 0 0;
+            font-size: 0.9rem;
+        }
+
+    .login-body {
+        padding: 40px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+        .form-group label {
+            color: var(--dark-green, #2D4A3A);
+            font-weight: 500;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+    .input-icon {
+        position: relative;
+    }
+
+        .input-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--brown, #8B5A2B);
+        }
+
+        .input-icon input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e0d5c0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--light-cream, #FFF8F0);
+        }
+
+            .input-icon input:focus {
+                outline: none;
+                border-color: var(--brown, #8B5A2B);
+                box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.1);
+            }
+
+    .btn-login {
+        background: linear-gradient(135deg, var(--dark-green, #2D4A3A) 0%, var(--brown, #8B5A2B) 100%);
+        border: none;
+        padding: 12px;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        width: 100%;
+        transition: all 0.3s ease;
+    }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 90, 43, 0.3);
+        }
+
+    .login-footer {
+        background: var(--light-cream, #FFF8F0);
+        padding: 20px;
+        text-align: center;
+        border-top: 1px solid #e0d5c0;
+    }
+
+        .login-footer a {
+            color: var(--brown, #8B5A2B);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+            .login-footer a:hover {
+                color: var(--dark-green, #2D4A3A);
+                text-decoration: underline;
+            }
+
+    .alert-custom {
+        background: #f8d7da;
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 20px;
+        color: #721c24;
+    }
+</style>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Welcome Back!</h3>
+                    <p>Login to continue to BookStore</p>
+                </div>
+
+                <div class="login-body">
+                    @if (ViewBag.Message != null)
+                    {
+                        <div class="alert-custom">
+                            <i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Message
+                        </div>
+                    }
+
+                    <form method="post" action="/Customer/Login">
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope me-2"></i>Email Address</label>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" name="customer_email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-lock me-2"></i>Password</label>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" name="customer_password" placeholder="Enter your password" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group text-end">
+                            <a href="#" style="color: var(--brown); font-size: 0.9rem;">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn-login">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+                    </form>
+                </div>
+
+                <div class="login-footer">
+                    Don't have an account?
+                    <a href="/Customer/SignUp">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Shop - BookStore";
+}
+
+@model List<Product>
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-danger text-white">
+                    <h6 class="mb-0"><i class="fas fa-filter me-2"></i>Categories</h6>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a href="@Url.Action("Shop", "Home")" class="text-decoration-none text-dark">All Products</a>
+                        </li>
+                        @if (ViewData["category"] != null)
+                        {
+                            var categories = ViewData["category"] as List<Category>;
+                            foreach (var cat in categories)
+                            {
+                                <li class="list-group-item">
+                                    <a href="@Url.Action("ShopByCategory", "Home", new { id = cat.category_id })" class="text-decoration-none text-dark">@cat.category_name</a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <h4 class="mb-3">
+                @if (ViewBag.CategoryName != null)
+                {
+                    <span>@ViewBag.CategoryName</span>
+                }
+                else
+                {
+                    <span>All Products</span>
+                }
+            </h4>
+            <div class="row">
+                @foreach (var product in Model)
+                {
+                    <div class="col-md-4 col-sm-6 mb-4">
+                        <div class="card h-100 shadow-sm product-card">
+                            @if (!string.IsNullOrEmpty(product.product_image))
+                            {
+                                <img src="~/product_images/@product.product_image" class="card-img-top" alt="@product.product_name" style="height: 200px; object-fit: cover;">
+                            }
+                            else
+                            {
+                                <img src="~/website/img/product-1.jpg" class="card-img-top" alt="Book" style="height: 200px; object-fit: cover;">
+                            }
+                            <div class="card-body text-center">
+                                <h6 class="card-title">@product.product_name</h6>
+                                <p class="card-text text-danger fw-bold">$@product.product_price</p>
+
+                                <!-- Action Buttons -->
+                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                    <a href="@Url.Action("ProductDetail", "Home", new { id = product.product_id })" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-eye me-1"></i>Details
+                                    </a>
+                                    <a href="@Url.Action("AddToCart", "Home", new { id = product.product_id })" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-cart-plus me-1"></i>Cart
+                                    </a>
+                                    @if (!string.IsNullOrEmpty(product.product_pdf))
+                                    {
+                                        <a href="@Url.Action("ReadBook", "Home", new { id = product.product_id })" class="btn btn-sm btn-success" target="_blank">
+                                            <i class="fas fa-book-open me-1"></i>Read
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .product-card {
+        transition: transform 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(233,69,96,0.15) !important;
+        }
+
+    .gap-2 {
+        gap: 8px;
+    }
+</style>

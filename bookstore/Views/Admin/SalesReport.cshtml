@@ -1,0 +1,155 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+    ViewData["Title"] = "Sales Report";
+}
+
+<div class="container-fluid px-4">
+    <div class="page-header mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <h2 class="mb-0">Sales Report</h2>
+                <p class="mb-0 mt-2">Track your store's sales performance</p>
+            </div>
+            <div>
+                <button class="btn btn-light btn-sm" onclick="window.print()">
+                    <i class="fas fa-print me-1"></i> Print Report
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-dollar-sign fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">$12,345</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-shopping-cart fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">156</div>
+                <div class="stat-label">Total Orders</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-clock fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">23</div>
+                <div class="stat-label">Pending Orders</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <i class="fas fa-check-circle fa-3x mb-3" style="color: #8B5A2B;"></i>
+                <div class="stat-number">118</div>
+                <div class="stat-label">Completed Orders</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h5 class="mb-3">Recent Sales</h5>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Order Date</th>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2024-05-15</td>
+                        <td>#ORD-001</td>
+                        <td>Bilal Ahmed</td>
+                        <td>$89.99</td>
+                        <td><span class="badge-pending">Pending</span></td>
+                    </tr>
+                    <tr>
+                        <td>2024-05-14</td>
+                        <td>#ORD-002</td>
+                        <td>Ali Raza</td>
+                        <td>$156.50</td>
+                        <td><span class="badge-paid">Paid</span></td>
+                    </tr>
+                    <tr>
+                        <td>2024-05-13</td>
+                        <td>#ORD-003</td>
+                        <td>Sara Khan</td>
+                        <td>$234.00</td>
+                        <td><span class="badge-delivered">Delivered</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2D4A3A 0%, #8B5A2B 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 15px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139,90,43,0.15);
+        }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2D4A3A;
+        margin: 10px 0;
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .badge-pending {
+        background: #ffc107;
+        color: #856404;
+        padding: 5px 12px;
+        border-radius: 20px;
+    }
+
+    .badge-paid {
+        background: #28a745;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+    }
+
+    .badge-delivered {
+        background: #6f42c1;
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+    }
+</style>

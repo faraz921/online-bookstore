@@ -1,0 +1,67 @@
+﻿@{
+    Layout = "~/Views/Shared/dashboard.cshtml";
+}
+
+@model IEnumerable<bookstore.Models.Product>
+
+<div class="container-fluid px-4">
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <h2 class="text-dark">
+            <i class="fas fa-book me-2 text-danger"></i>All Products
+        </h2>
+        <a href="@Url.Action("addProduct", "admin")" class="btn btn-danger">
+            <i class="fas fa-plus me-1"></i> Add New Product
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model)
+                        {
+                            <tr>
+                                <td>@product.product_id</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(product.product_image))
+                                    {
+                                        <img src="~/product_images/@product.product_image" style="width: 40px; height: 40px; border-radius: 8px; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-book fa-2x text-secondary"></i>
+                                    }
+                                </td>
+                                <td>@product.product_name</td>
+                                <td>$@product.product_price</td>
+                                <td>@(product.Category?.category_name ?? "N/A")</td>
+                                <td>
+                                    <a href="@Url.Action("productDetails", new { id = product.product_id })" class="btn btn-sm btn-outline-info">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="@Url.Action("updateProduct", new { id = product.product_id })" class="btn btn-sm btn-outline-primary">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a href="@Url.Action("deletePermissionProduct", new { id = product.product_id })" class="btn btn-sm btn-outline-danger">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

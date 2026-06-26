@@ -1,0 +1,386 @@
+/* New Beautiful Color Scheme - Cream + Brown + Dark Green */
+:root {
+    --cream: #F5E6CA;
+    --brown: #8B5A2B;
+    --dark-green: #2D4A3A;
+    --sienna: #A0522D;
+    --dark-brown: #4A3728;
+    --light-cream: #FFF8F0;
+    --primary-gradient: linear-gradient(135deg, var(--dark-green) 0%, var(--brown) 100%);
+    --secondary-gradient: linear-gradient(135deg, var(--brown) 0%, var(--sienna) 100%);
+    --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --dark-bg: var(--dark-green);
+    --sidebar-bg: #1a3a2a;
+    --card-hover: #3a6a4a;
+    --accent-red: var(--brown);
+    --accent-blue: var(--dark-green);
+    --text-light: #ffffff;
+    --text-gray: #e2e2e2;
+}
+
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    color: var(--dark-brown);
+}
+
+/* Top Navbar */
+.sb-topnav {
+    background: var(--primary-gradient) !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* Sidebar Styling */
+.sb-sidenav {
+    background: var(--sidebar-bg) !important;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+    .sb-sidenav .nav-link {
+        color: #b8b8b8 !important;
+        padding: 12px 20px;
+        margin: 4px 0;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+        .sb-sidenav .nav-link:hover {
+            background: rgba(139, 90, 43, 0.1);
+            color: var(--brown) !important;
+            transform: translateX(5px);
+        }
+
+        .sb-sidenav .nav-link.active {
+            background: linear-gradient(90deg, var(--brown) 0%, var(--sienna) 100%);
+            color: white !important;
+            box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+        }
+
+.sb-sidenav-menu-heading {
+    color: var(--brown) !important;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 20px !important;
+}
+
+/* Cards for Dashboard Stats */
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .stat-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+    }
+
+    .stat-card:nth-child(1)::before {
+        background: var(--primary-gradient);
+    }
+
+    .stat-card:nth-child(2)::before {
+        background: var(--secondary-gradient);
+    }
+
+    .stat-card:nth-child(3)::before {
+        background: var(--success-gradient);
+    }
+
+    .stat-card:nth-child(4)::before {
+        background: var(--warning-gradient);
+    }
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin: 10px 0;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Table Styling */
+.table-container {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+    .table thead th {
+        background: linear-gradient(135deg, var(--dark-green) 0%, var(--sidebar-bg) 100%);
+        color: white;
+        border: none;
+        padding: 15px;
+        font-weight: 500;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table tbody tr {
+        transition: all 0.3s ease;
+    }
+
+        .table tbody tr:hover {
+            background: linear-gradient(90deg, rgba(139, 90, 43, 0.05) 0%, rgba(139, 90, 43, 0) 100%);
+            transform: scale(1.01);
+        }
+
+    .table tbody td {
+        padding: 12px 15px;
+        vertical-align: middle;
+    }
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(45, 74, 58, 0.4);
+    }
+
+.btn-danger {
+    background: linear-gradient(135deg, var(--brown) 0%, var(--sienna) 100%);
+    border: none;
+    border-radius: 25px;
+}
+
+.btn-outline-primary {
+    color: var(--brown);
+    border-color: var(--brown);
+    border-radius: 20px;
+}
+
+    .btn-outline-primary:hover {
+        background: var(--brown);
+        border-color: var(--brown);
+    }
+
+/* Action Buttons */
+.action-buttons .btn {
+    margin: 0 3px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+/* Page Headers */
+.page-header {
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--sidebar-bg) 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Modals & Forms */
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 1px solid #e0e0e0;
+    padding: 10px 15px;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--brown);
+        box-shadow: 0 0 0 0.2rem rgba(139, 90, 43, 0.25);
+    }
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Badges */
+.badge {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--brown);
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--dark-green);
+    }
+
+/* Search Bar Styles */
+.search-container {
+    position: relative;
+    width: 250px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 15px;
+    border: 2px solid #e0d5c0;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    background: white;
+}
+
+    .search-input:focus {
+        outline: none;
+        border-color: var(--brown);
+        box-shadow: 0 0 0 3px rgba(139, 90, 43, 0.2);
+    }
+
+.search-btn {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    background: var(--brown);
+    border: none;
+    border-radius: 50px;
+    padding: 3px 15px;
+    color: white;
+    font-size: 0.8rem;
+    transition: 0.3s;
+}
+
+    .search-btn:hover {
+        background: var(--dark-green);
+    }
+
+/* Feature Boxes */
+.feature-box {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+    border: 1px solid #e0d5c0;
+}
+
+    .feature-box:hover {
+        transform: translateY(-5px);
+        background: var(--light-cream);
+        border-color: var(--brown);
+    }
+
+    .feature-box i {
+        font-size: 3rem;
+        color: var(--brown);
+        margin-bottom: 15px;
+    }
+
+    .feature-box h4 {
+        color: var(--dark-green);
+        margin-bottom: 10px;
+    }
+
+/* Random Book Card */
+.random-book-card {
+    background: var(--light-cream);
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid var(--brown);
+}
+
+/* Footer */
+.footer-custom {
+    background: var(--dark-green);
+    color: var(--cream);
+    padding: 40px 0 20px;
+    margin-top: 50px;
+}
+
+    .footer-custom a {
+        color: var(--cream);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+        .footer-custom a:hover {
+            color: var(--brown);
+            padding-left: 5px;
+        }
+
+/* Navbar Custom */
+.navbar-custom {
+    background: var(--dark-green) !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Dropdown */
+.dropdown-menu {
+    border-radius: 10px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown-item:hover {
+    background: var(--brown);
+    color: white;
+}

@@ -1,0 +1,35 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Product Details";
+}
+
+@model bookstore.Models.Product
+
+<div class="container my-4">
+    <div class="row">
+        <div class="col-md-5">
+            <img src="~/product_images/@Model.product_image" class="img-fluid rounded shadow" alt="@Model.product_name">
+        </div>
+        <div class="col-md-7">
+            <h2 class="mb-3">@Model.product_name</h2>
+            <p class="text-danger h4 mb-3">$@Model.product_price</p>
+            <p class="text-muted">@Model.product_description</p>
+            <p><strong>Category:</strong> @Model.Category?.category_name</p>
+
+            <div class="mt-4">
+                <a href="@Url.Action("AddToCart", "Home", new { id = Model.product_id })" class="btn btn-danger btn-lg">
+                    <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                </a>
+                @if (!string.IsNullOrEmpty(Model.product_pdf))
+                {
+                    <a href="@Url.Action("ReadBook", "Home", new { id = Model.product_id })" class="btn btn-success btn-lg" target="_blank">
+                        <i class="fas fa-book-open me-2"></i>Read Online
+                    </a>
+                }
+                <a href="@Url.Action("Shop", "Home")" class="btn btn-outline-secondary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

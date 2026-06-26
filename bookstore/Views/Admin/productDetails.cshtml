@@ -1,0 +1,67 @@
+﻿@model Product
+
+<div class="container-fluid px-4">
+    <div class="page-header mb-4">
+        <h2 class="mt-4 text-center text-uppercase" style="letter-spacing:4px">Product Details</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-2"></div>
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-center">
+                    <img src="~/product_images/@Model.product_image" width="200px" height="200px" style="object-fit: cover; border-radius: 10px;" class="my-3" />
+                </div>
+
+                <ul class="list-group">
+                    <li class="list-group-item"><strong>Product Id :</strong> @Model.product_id</li>
+                    <li class="list-group-item"><strong>Product Name :</strong> @Model.product_name</li>
+                    <li class="list-group-item"><strong>Product Price :</strong> $@Model.product_price</li>
+                    <li class="list-group-item"><strong>Product Description :</strong> @Model.product_description</li>
+                    <li class="list-group-item"><strong>Category :</strong> @Model.Category?.category_name</li>
+                </ul>
+
+                @if (!string.IsNullOrEmpty(Model.product_pdf))
+                {
+                    <div class="mt-4 text-center">
+                        <a href="@Url.Action("ReadBook", "Home", new { id = Model.product_id })" class="btn btn-primary" target="_blank">
+                            <i class="fas fa-book-open me-2"></i> Read Book Online
+                        </a>
+                        <a href="~/book_pdfs/@Model.product_pdf" class="btn btn-success" download>
+                            <i class="fas fa-download me-2"></i> Download PDF
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning mt-3 text-center">
+                        <i class="fas fa-info-circle me-2"></i>No PDF available for this book.
+                    </div>
+                }
+
+                <div class="mt-3 text-center">
+                    <a href="@Url.Action("updateProduct", new { id = Model.product_id })" class="btn btn-primary">Edit</a>
+                    <a href="@Url.Action("fetchProduct")" class="btn btn-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2"></div>
+</div>
+
+<style>
+    .page-header {
+        background: linear-gradient(135deg, #2D4A3A 0%, #8B5A2B 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
+
+        .page-header h2 {
+            color: white;
+            margin: 0;
+        }
+</style>
